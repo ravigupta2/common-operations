@@ -21,13 +21,18 @@ test('trimString limits length and numeric input accepts digits and backspace', 
     assert.equal(allowOnlyNumberFromInputKey({ key: 'Backspace', which: 8 }), true);
 });
 
-test('isMobileSafari returns false without navigator', () => {
+test('isMobileSafari returns null without navigator and preserves the browser match', () => {
     const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
     try {
         delete globalThis.navigator;
-        assert.equal(isMobileSafari(), false);
+        assert.equal(isMobileSafari(), null);
+        Object.defineProperty(globalThis, 'navigator', {
+            configurable: true, value: { userAgent: 'iPhone AppleWebKit' }
+        });
+        assert.equal(isMobileSafari()[0], 'AppleWebKit');
     } finally {
         if (descriptor) Object.defineProperty(globalThis, 'navigator', descriptor);
+        else delete globalThis.navigator;
     }
 });
 
@@ -50,4 +55,21 @@ test('arraysEqual handles null on either side of an array', () => {
     assert.equal(arraysEqual(null, []), false);
     assert.equal(arraysEqual([], null), false);
     assert.equal(arraysEqual([1, 2], [2, 1]), true);
+});
+
+test('the 1.0.4 package entry point retains every public function', () => {
+    const api = require('..');
+    const originalExports = [
+        'cmpVersions', 'hardCopy', 'convertToNumberType', 'arraysEqual', 'generateCardId',
+        'getDefaultCartProduct', 'isExistElementLocalStorage', 'addCurrenDataToAllDataIfNotExist',
+        'checkProductSimilar', 'getTimeAsNumberOfMinutes', 'convertMinToHour',
+        'generateValidationSteps', 'getItemLocalStorage', 'removeItemLocalStorage',
+        'parseSupplementsKDS', 'setItemLocalStorage'
+    ];
+    for (const name of originalExports) assert.equal(typeof api[name], 'function', name);
+    const a = [2, 1];
+    assert.equal(api.arraysEqual(a, [1, 2]), true);
+    assert.deepEqual(a, [1, 2]);
+    assert.equal(api.cmpVersions('1.0.4', '1.1.0'), true);
+    assert.equal(api.getTimeAsNumberOfMinutes(api.convertMinToHour(95)), 95);
 });

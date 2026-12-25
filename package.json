@@ -1,14 +1,14 @@
 {
   "name": "common-operations",
   "version": "1.1.0",
-  "description": "this has all common operations",
+  "description": "JavaScript utilities with TypeScript types for arrays, objects, strings, numbers, JSON, pagination and browser storage",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
     "/dist"
   ],
   "scripts": {
-    "test": "npm run build && node --test test/operations.test.js",
+    "test": "npm run build && node --test test/*.test.js",
     "build": "tsc",
     "publish-lib": "npm run build && npm publish",
     "publish-beta": "npm run build && npm publish --tag beta",
@@ -19,14 +19,23 @@
     "url": "https://github.com/ravigupta2/common-operations.git"
   },
   "keywords": [
-    "operations",
-    "util",
-    "library",
-    "order"
+    "javascript",
+    "utilities",
+    "array",
+    "object",
+    "group-by",
+    "sort-by",
+    "pagination",
+    "localstorage",
+    "json",
+    "debounce",
+    "react",
+    "typescript",
+    "collections"
   ],
   "author": "ravi gupta",
   "license": "MIT",
-  "dependencies": {
+  "devDependencies": {
     "typescript": "^4.2.3"
   }
 }

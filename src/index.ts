@@ -6,3 +6,8 @@ export {cmpVersions,
     getUniqueArrayBasedOnKey, allowOnlyNumberFromInputKey, trimString,
     isMobileSafari, updateArrayBasedOnKey
 } from './functions'
+export {
+    groupBy, uniqueBy, sortBy, chunk, paginate, upsertBy, removeBy, toggleItem,
+    clamp, toFiniteNumber, isBlank, parseJson, readStoredJson, writeStoredJson,
+    countBy, partition, intersection, difference, pick, omit, debounce, capitalize
+} from './utilities'

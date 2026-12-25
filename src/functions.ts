@@ -298,9 +298,8 @@ export const trimString = (string, length) => {
 
 // used to check whether the mobile browser is safari or not
 export const isMobileSafari = () => {
-    if (typeof navigator === 'undefined') return false;
-    const agent = navigator.userAgent;
-    return /iPod|iPhone|iPad/.test(agent) && /AppleWebKit/.test(agent)
+    if (typeof navigator === 'undefined') return null;
+    return navigator.userAgent.match(/(iPod|iPhone|iPad)/) && navigator.userAgent.match(/AppleWebKit/)
 }
 
 // used to update the array based on desired key
