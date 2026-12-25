@@ -15,11 +15,12 @@ Install  package with npm
 ## Usage/Examples
 
 ```javascript
-import { generateValidationSteps} from 'common-operations'
+import { generateValidationSteps, getUniqueArrayBasedOnKey } from 'common-operations'
 
-function Steps() {
-  const validationSteps = generateValidationSteps();
-}
+const products = [{ id: 1, name: 'Tea' }, { id: 1, name: 'Green tea' }]
+const unique = getUniqueArrayBasedOnKey(products, 'id')
+// Keeps the last product for each ID.
+const steps = generateValidationSteps({ size: 1, is_small: true })
 ```
 
 

@@ -21,10 +21,10 @@ export const convertToNumberType = (value) => {
     }
 }
 export const arraysEqual = (a, b) => {
+    if (a == null || b == null) return false;
     a = a.sort();
     b = b.sort();
     if (a === b) return true;
-    if (a == null || b == null) return false;
     if (a.length !== b.length) return false;
     for (let i = 0; i < a.length; ++i) {
         if (a[i] !== b[i]) return false;
@@ -42,7 +42,7 @@ export const getDefaultCartProduct = (product , version = null): any  =>{
         sizes_count += product.is_regular ? 1 : 0
         sizes_count += product.is_large ? 1 : 0
     }
-    if (!product.id || !product.category) {
+    if (!product?.id || !product.category) {
         throw new Error('Invalid product')
     }
     return {
@@ -72,7 +72,8 @@ export const getDefaultCartProduct = (product , version = null): any  =>{
         sku: product && product.sku ? product.sku : '',
         actual_weight: product && product.weight ? product.weight : '',
         is_exclude_discount: product && product.is_exclude_discount ? product.is_exclude_discount : 0,
-        actual_rate: product ? (product.discount_price !== null && product.discount_price.length!=0  && product.discount_show ? product.discount_price : product.price) : 0,
+        actual_rate: product.discount_show && product.discount_price != null && product.discount_price.length !== 0
+            ? product.discount_price : product.price,
         current_weight: 0,
         quantity: 1,
         total_price: 0,
@@ -261,7 +262,9 @@ export const parseSupplementsKDS = (item) => {
         } else if (datas.type && datas.type === 'normal_order') {
             datas.order_items.forEach( items => {
                 try {
-                    items.extra = JSON.parse(items.extra);
+                    if (items.extra === null || typeof items.extra !== 'object') {
+                        items.extra = JSON.parse(items.extra);
+                    }
                 } catch (e) {
                     items.extra = {serve_type: '', size: [], supplements: [], users: []};
                 }
@@ -295,7 +298,9 @@ export const trimString = (string, length) => {
 
 // used to check whether the mobile browser is safari or not
 export const isMobileSafari = () => {
-    return navigator.userAgent.match(/(iPod|iPhone|iPad)/) && navigator.userAgent.match(/AppleWebKit/)
+    if (typeof navigator === 'undefined') return false;
+    const agent = navigator.userAgent;
+    return /iPod|iPhone|iPad/.test(agent) && /AppleWebKit/.test(agent)
 }
 
 // used to update the array based on desired key

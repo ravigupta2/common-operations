@@ -1,6 +1,6 @@
 {
   "name": "common-operations",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "description": "this has all common operations",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -8,7 +8,7 @@
     "/dist"
   ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "npm run build && node --test test/operations.test.js",
     "build": "tsc",
     "publish-lib": "npm run build && npm publish",
     "publish-beta": "npm run build && npm publish --tag beta",
